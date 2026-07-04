@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Student Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dark-page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo">SMS</div>
+      <nav>
+        <a href="dashboard.html" class="nav-item active">Dashboard</a>
+        <a href="students.html" class="nav-item">Students</a>
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="announcements.html" class="nav-item">Announcements</a>
+        <a href="login.html" class="nav-item">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-top">
+        <div>
+          <p class="page-tag">SYSTEM ACTIVE</p>
+          <h1>Dashboard</h1>
+          <p class="page-subtext">
+            Monitor student records, quota distribution, and recent activity.
+          </p>
+        </div>
+      </div>
+
+      <section class="dashboard-stats">
+        <div class="glass-card dash-stat-card">
+          <p>Total Students</p>
+          <h2 id="dashTotalStudents">0</h2>
+          <span>All registered records</span>
+        </div>
+
+        <div class="glass-card dash-stat-card">
+          <p>GQ Students</p>
+          <h2 id="dashGqStudents">0</h2>
+          <span>Government Quota</span>
+        </div>
+
+        <div class="glass-card dash-stat-card">
+          <p>MQ Students</p>
+          <h2 id="dashMqStudents">0</h2>
+          <span>Management Quota</span>
+        </div>
+
+        <div class="glass-card dash-stat-card">
+          <p>Communities</p>
+          <h2 id="dashCommunityCount">0</h2>
+          <span>Unique categories</span>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="glass-card dashboard-panel">
+          <div class="panel-header">
+            <h2>Quick Access</h2>
+            <span>Navigation</span>
+          </div>
+
+          <div class="quick-links-grid">
+            <a href="students.html" class="quick-link-card">
+              <div class="quick-link-icon">👨‍🎓</div>
+              <h3>Student Details</h3>
+              <p>View, search, add, and delete student records.</p>
+            </a>
+
+            <a href="profile.html" class="quick-link-card">
+              <div class="quick-link-icon">👤</div>
+              <h3>Profile</h3>
+              <p>Check complete student profile information.</p>
+            </a>
+
+            <a href="announcements.html" class="quick-link-card">
+              <div class="quick-link-icon">📢</div>
+              <h3>Announcements</h3>
+              <p>See latest notices and important updates.</p>
+            </a>
+
+            <a href="login.html" class="quick-link-card">
+              <div class="quick-link-icon">🔐</div>
+              <h3>Logout</h3>
+              <p>Exit from the student management portal.</p>
+            </a>
+          </div>
+        </div>
+
+        <aside class="glass-card dashboard-panel">
+          <div class="panel-header">
+            <h2>Recent Students</h2>
+            <span>Latest Records</span>
+          </div>
+
+          <div id="dashboardRecentStudents" class="activity-list">
+            <div class="activity-item">
+              <div class="activity-badge">1</div>
+              <div>
+                <h4>Loading...</h4>
+                <p>Please wait</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="dashboard-grid lower-dashboard-grid">
+        <div class="glass-card dashboard-panel">
+          <div class="panel-header">
+            <h2>Quota Overview</h2>
+            <span>Summary</span>
+          </div>
+
+          <div class="summary-boxes">
+            <div class="summary-item">
+              <h4>Government Quota</h4>
+              <p id="quotaGqText">0 Students</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Management Quota</h4>
+              <p id="quotaMqText">0 Students</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Total Records</h4>
+              <p id="quotaTotalText">0 Students</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Communities</h4>
+              <p id="quotaCommunityText">0 Types</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card dashboard-panel">
+          <div class="panel-header">
+            <h2>System Notes</h2>
+            <span>Overview</span>
+          </div>
+
+          <div class="detail-list">
+            <div class="detail-row">
+              <span>Database</span>
+              <strong>MongoDB Connected</strong>
+            </div>
+            <div class="detail-row">
+              <span>Backend</span>
+              <strong>Node.js Active</strong>
+            </div>
+            <div class="detail-row">
+              <span>API Status</span>
+              <strong>Live</strong>
+            </div>
+            <div class="detail-row">
+              <span>Frontend</span>
+              <strong>Dark Dashboard Theme</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    async function loadDashboardData() {
+      try {
+        const response = await fetch("http://localhost:5000/students");
+        const students = await response.json();
+
+        const total = students.length;
+        const gq = students.filter(s => (s.quota || "").toUpperCase() === "GQ").length;
+        const mq = students.filter(s => (s.quota || "").toUpperCase() === "MQ").length;
+        const communities = new Set(
+          students
+            .map(s => (s.community_no || "").trim())
+            .filter(Boolean)
+        ).size;
+
+        document.getElementById("dashTotalStudents").textContent = total;
+        document.getElementById("dashGqStudents").textContent = gq;
+        document.getElementById("dashMqStudents").textContent = mq;
+        document.getElementById("dashCommunityCount").textContent = communities;
+
+        document.getElementById("quotaGqText").textContent = `${gq} Students`;
+        document.getElementById("quotaMqText").textContent = `${mq} Students`;
+        document.getElementById("quotaTotalText").textContent = `${total} Students`;
+        document.getElementById("quotaCommunityText").textContent = `${communities} Types`;
+
+        const recentBox = document.getElementById("dashboardRecentStudents");
+        recentBox.innerHTML = "";
+
+        const recentStudents = students.slice(-5).reverse();
+
+        recentStudents.forEach((student, index) => {
+          const item = document.createElement("div");
+          item.className = "activity-item";
+          item.innerHTML = `
+            <div class="activity-badge">${index + 1}</div>
+            <div>
+              <h4>${student.name || "Student"}</h4>
+              <p>${student.roll_no || "No Roll Number"} • ${student.quota || "-"}</p>
+            </div>
+          `;
+          recentBox.appendChild(item);
+        });
+      } catch (error) {
+        console.error("Error loading dashboard data:", error);
+      }
+    }
+
+    loadDashboardData();
+
+
+
+
+
+  </script>
+</body>
+</html>

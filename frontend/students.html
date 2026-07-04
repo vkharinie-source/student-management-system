@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Details</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dark-page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo">SMS</div>
+      <nav>
+        <a href="dashboard.html" class="nav-item">Dashboard</a>
+        <a href="students.html" class="nav-item active">Students</a>
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="announcements.html" class="nav-item">Announcements</a>
+        <a href="login.html" class="nav-item">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-top">
+        <div>
+          <p class="page-tag">SYSTEM ACTIVE</p>
+          <h1>Student Details</h1>
+          <p class="page-subtext">
+            Manage student records in a clean and modern dashboard.
+          </p>
+        </div>
+        <button id="showFormBtn" class="primary-btn">+ Add Student</button>
+      </div>
+
+      <div class="top-grid">
+        <div class="glass-card stats-card">
+          <p>Total Students</p>
+          <h2 id="totalStudents">0</h2>
+        </div>
+        <div class="glass-card stats-card">
+          <p>GQ Students</p>
+          <h2 id="gqCount">0</h2>
+        </div>
+        <div class="glass-card stats-card">
+          <p>MQ Students</p>
+          <h2 id="mqCount">0</h2>
+        </div>
+      </div>
+
+      <div class="toolbar glass-card">
+        <input type="text" id="searchInput" placeholder="Search by name or roll number" />
+      </div>
+
+      <div class="form-container glass-card" id="formContainer" style="display: none;">
+        <h2>Add Student</h2>
+        <form id="studentForm">
+          <input type="text" id="name" placeholder="Name" required />
+          <input type="text" id="roll_no" placeholder="Roll No" required />
+          <input type="text" id="dob" placeholder="DOB" />
+          <input type="text" id="mobile_no" placeholder="Mobile No" />
+          <input type="text" id="quota" placeholder="Quota" />
+          <input type="text" id="community_no" placeholder="Community" />
+          <button type="submit" class="primary-btn">Save Student</button>
+        </form>
+      </div>
+
+      <div class="content-grid">
+        <section class="glass-card table-panel">
+          <div class="panel-header">
+            <h2>Student Records</h2>
+            <span>Live Data</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Roll No</th>
+                  <th>DOB</th>
+                  <th>Mobile No</th>
+                  <th>Quota</th>
+                  <th>Community</th>
+                  <th>View</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentTableBody">
+                <tr>
+                  <td colspan="8">Loading students...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="glass-card activity-panel">
+          <div class="panel-header">
+            <h2>Recent Activity</h2>
+            <span>Students</span>
+          </div>
+          <div id="recentActivity" class="activity-list">
+            <div class="activity-item">
+              <div class="activity-badge">1</div>
+              <div>
+                <h4>Loading...</h4>
+                <p>Please wait</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/students.js"></script>
+</body>
+</html>

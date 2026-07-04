@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Announcements | Student Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="dark-page">
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">SMS</div>
+      <nav>
+        <a href="dashboard.html" class="nav-item">Dashboard</a>
+        <a href="students.html" class="nav-item">Students</a>
+        <a href="profile.html" class="nav-item">Profile</a>
+        <a href="announcements.html" class="nav-item active">Announcements</a>
+        <a href="login.html" class="nav-item">Logout</a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      
+      <div class="page-top">
+        <div>
+          <p class="page-tag">SYSTEM UPDATES</p>
+          <h1>Announcements</h1>
+          <p class="page-subtext">
+            Manage and view important updates for students.
+          </p>
+        </div>
+
+        <button id="toggleFormBtn" class="primary-btn">+ Add Announcement</button>
+      </div>
+
+      <!-- Form -->
+      <div id="announcementFormBox" class="glass-card announcement-form" style="display:none;">
+        <h2>Add Announcement</h2>
+        <form id="announcementForm">
+          <input type="text" id="title" placeholder="Title" required />
+          <textarea id="message" placeholder="Message" required></textarea>
+          <button type="submit" class="primary-btn">Publish</button>
+        </form>
+      </div>
+
+      <!-- List -->
+      <div id="announcementList" class="announcement-grid">
+        <div class="glass-card announcement-card">
+          <h3>Loading...</h3>
+          <p>Please wait</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ✅ External JS -->
+  <script src="js/announcements.js"></script>
+
+</body>
+</html>

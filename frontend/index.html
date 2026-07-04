@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dark-home">
+
+  <div class="home-wrapper">
+
+    <!-- Navbar -->
+    <header class="home-navbar">
+      <div class="logo">SMS</div>
+      <nav>
+        <a href="login.html" class="nav-btn">Login</a>
+        <a href="signup.html" class="nav-btn primary">Sign Up</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <p class="hero-tag">SYSTEM ACTIVE</p>
+        <h1>Student Management System</h1>
+        <p class="hero-text">
+          Manage student records, profiles, announcements, and data efficiently
+          with a modern dashboard experience.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="login.html" class="main-btn">Get Started</a>
+<a href="#" onclick="goToStudents()" class="secondary-btn">View Students</a>
+        </div>
+      </div>
+
+      <!-- glowing background shapes -->
+      <div class="home-circle c1"></div>
+      <div class="home-circle c2"></div>
+      <div class="home-circle c3"></div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+      <div class="feature-card">
+        <h3>📊 Dashboard</h3>
+        <p>Track student data and activity in real-time.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>👨‍🎓 Student Records</h3>
+        <p>Store and manage all student details easily.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>🔍 Smart Search</h3>
+        <p>Find students instantly using search filters.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>⚡ Fast System</h3>
+        <p>Built with Node.js & MongoDB for performance.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+      <p>© 2026 Student Management System | Built with MERN</p>
+    </footer>
+
+  </div>
+  <script>
+  function goToStudents() {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (isLoggedIn === "true") {
+      window.location.href = "students.html";
+    } else {
+      alert("Please login first");
+      window.location.href = "login.html";
+    }
+  }
+</script>
+
+</body>
+</html>

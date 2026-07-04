@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile | Student Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dark-page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="logo">SMS</div>
+      <nav>
+        <a href="dashboard.html" class="nav-item">Dashboard</a>
+        <a href="students.html" class="nav-item">Students</a>
+        <a href="profile.html" class="nav-item active">Profile</a>
+        <a href="announcements.html" class="nav-item">Announcements</a>
+        <a href="login.html" class="nav-item">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-top">
+        <div>
+          <p class="page-tag">STUDENT PROFILE</p>
+          <h1>Profile Details</h1>
+          <p class="page-subtext">View complete student information.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <section class="glass-card profile-main-card">
+          <div class="profile-header">
+            <div class="profile-avatar">S</div>
+
+            <div class="profile-main-info">
+              <h2 id="profileName">-</h2>
+              <p id="profileRoll">-</p>
+
+              <div class="profile-badges">
+                <span id="profileQuota">-</span>
+                <span id="profileCommunity">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-info-grid">
+            <div class="info-box">
+              <label>Date of Birth</label>
+              <p id="profileDob">-</p>
+            </div>
+
+            <div class="info-box">
+              <label>Mobile Number</label>
+              <p id="profileMobile">-</p>
+            </div>
+
+            <div class="info-box full-width">
+              <label>Address</label>
+              <p id="profileAddress">-</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile-side-column">
+          <div class="glass-card mini-stat-card">
+            <p>EMIS Number</p>
+            <h3 id="profileEmis">-</h3>
+          </div>
+
+          <div class="glass-card mini-stat-card">
+            <p>Income</p>
+            <h3 id="profileIncome">-</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-lower-grid">
+        <section class="glass-card detail-panel">
+          <div class="panel-header">
+            <h2>Academic & Personal Details</h2>
+          </div>
+
+          <div class="detail-list">
+            <div class="detail-row">
+              <span>Aadhaar</span>
+              <strong id="profileAadhaar">-</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>UMIS</span>
+              <strong id="profileUmis">-</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>FG</span>
+              <strong id="profileFg">-</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>7.5</span>
+              <strong id="profileSeven">-</strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Community Scholarship</span>
+              <strong id="profileScholarship">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="glass-card detail-panel">
+          <div class="panel-header">
+            <h2>Quick Summary</h2>
+          </div>
+
+          <div class="summary-boxes">
+            <div class="summary-item">
+              <h4>Name</h4>
+              <p id="summaryName">-</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Roll No</h4>
+              <p id="summaryRoll">-</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Quota</h4>
+              <p id="summaryQuota">-</p>
+            </div>
+
+            <div class="summary-item">
+              <h4>Community</h4>
+              <p id="summaryCommunity">-</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>
